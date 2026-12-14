@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs - Gas El Volcán</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="img/logo.jpg" alt="Logo Gas El Volcán" style="height: 70px; width: auto; object-fit: contain; border-radius: 4px;">
+                    <span class="logo-nombre" style="font-size: 1.3rem; font-weight: bold; color: var(--color-primario);">Gas El Volcán</span>
+                </a>
+            </div>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+            <label for="menu-toggle" class="menu-toggle-btn">&#9776;</label>
+            <ul class="menu-principal">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li data-solo-staff style="display:none"><a href="pedidos.html">Pedidos</a></li>
+                <li data-solo-staff style="display:none"><a href="historial.html">Historial</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html" class="activo">Blogs</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <div class="acciones-usuario">
+                <a href="login.html">Iniciar sesión</a>
+                <a href="registro.html">Registrar usuario</a>
+                <a href="carrito.html" class="carrito-link">🛒 Cart (<span id="contadorCarrito">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+    <main style="max-width:1000px; margin: 40px auto; padding: 20px;">
+        <h1>Nuestro Blog</h1>
+        <p style="color:#666;">Consejos, seguridad y ahorro para tu hogar.</p>
+        <div class="grid-blogs" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-top:20px;">
+            <article style="border:1px solid #ddd; padding:20px; border-radius:12px;">
+                <h3><a href="blog-detalle-1.html" style="text-decoration:none; color:#c0392b;">Consejos de seguridad con el gas</a></h3>
+                <p>¿Sabías que el gas no tiene olor? Te explicamos por qué huele y qué hacer ante una fuga.</p>
+                <a href="blog-detalle-1.html">Leer más →</a>
+            </article>
+            <article style="border:1px solid #ddd; padding:20px; border-radius:12px;">
+                <h3><a href="blog-detalle-2.html" style="text-decoration:none; color:#c0392b;">¿Cómo ahorrar gas en invierno?</a></h3>
+                <p>4 consejos simples para que tu balón de gas dure hasta 30% más.</p>
+                <a href="blog-detalle-2.html">Leer más →</a>
+            </article>
+        </div>
+        <br>
+        <a href="index.html">← Volver al Home</a>
+    </main>
+    <footer>
+        <p>&copy; 2026 Distribuidora Gas El Volcán - Chillán, Ñuble</p>    </footer>
+    <script src="js/carrito.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

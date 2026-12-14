@@ -1,0 +1,307 @@
+:root{
+    --color-primario: #2563a8;
+    --color-texto: #2c2c2c;
+    --color-fondo: #faf9f7;
+    --espacio-md: 16px;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+#grid-productos, #grid-relacionados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--espacio-md);
+}
+
+.tarjeta-producto {
+    border: 1px solid var(--color-primario);
+    border-radius: 10px;
+    padding: var(--espacio-md);
+    text-align: center;
+}
+
+.tarjeta-producto p {
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+.menu-principal {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-texto);
+}
+
+/* Botones del menu principal (Home, Productos, Nosotros, etc.) en cajitas */
+.menu-principal a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--color-primario);
+    border-radius: 6px;
+    color: var(--color-primario);
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-principal a:hover {
+    background-color: #eaf1fb;
+    color: var(--color-primario);
+}
+
+/* Acciones de usuario (Iniciar sesion / Registrar usuario / Carrito) separadas en cajitas */
+.acciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acciones-usuario a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Iniciar sesion: boton contorneado */
+.acciones-usuario a[href="login.html"] {
+    color: var(--color-primario);
+    border: 1px solid var(--color-primario);
+    background-color: white;
+}
+
+.acciones-usuario a[href="login.html"]:hover {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* Registrar usuario: boton solido, para diferenciarlo de Iniciar sesion */
+.acciones-usuario a[href="registro.html"] {
+    background-color: var(--color-primario);
+    color: white;
+    border: 1px solid var(--color-primario);
+}
+
+.acciones-usuario a[href="registro.html"]:hover {
+    background-color: #1d4f85;
+}
+
+
+/* Sesion activa: cajita con el nombre del usuario (reemplaza "Iniciar sesion") */
+.acciones-usuario .badge-usuario {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    border: 1px solid var(--color-texto);
+    cursor: default;
+}
+
+/* Sesion activa: boton para cerrar sesion (reemplaza "Registrar usuario") */
+.acciones-usuario .btn-cerrar-sesion {
+    background-color: white;
+    color: #c0392b;
+    border: 1px solid #c0392b;
+}
+
+.acciones-usuario .btn-cerrar-sesion:hover {
+    background-color: #c0392b;
+    color: white;
+}
+
+
+/* Acceso directo al panel de admin (solo se muestra a Administrador/Vendedor) */
+.acciones-usuario .btn-ir-admin {
+    background-color: var(--color-primario);
+    color: white;
+    border: 1px solid var(--color-primario);
+}
+
+.acciones-usuario .btn-ir-admin:hover {
+    background-color: #1d4f85;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacio-md);
+    border-bottom: 1px solid var(--color-primario);
+}
+
+footer {
+    text-align: center;
+    padding: var(--espacio-md);
+    background-color: var(--color-primario);
+    color: white;
+}
+
+#tablaCarrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--espacio-md);
+}
+
+#tablaCarrito th,
+#tablaCarrito td {
+  border: 1px solid var(--color-primario);
+  padding: var(--espacio-md);
+  text-align: center;
+}
+
+main {
+  padding: var(--espacio-md) var(--espacio-md) 40px;
+}
+
+.btn-primario {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: white;
+  padding: var(--espacio-md);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-secundario {
+  display: inline-block;
+  background-color: white;
+  color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  padding: var(--espacio-md);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-cantidad {
+  display: inline-block;
+  background-color: white;
+  color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+img.imagen-producto {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: var(--espacio-md);
+}
+
+img.imagen-producto-grande {
+  width: 100%;
+  max-width: 300px;
+  height: 250px;
+  object-fit: contain;
+  margin-bottom: var(--espacio-md);
+}
+
+.menu-toggle-input {
+  display: none;
+}
+
+.menu-toggle-btn {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle-btn {
+        display: block;
+    }
+
+    .menu-principal {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    #menu-toggle:checked ~ .menu-principal {
+        display: flex;
+    }
+    
+    .acciones-usuario {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    }
+
+    #menu-toggle:checked ~ .acciones-usuario {
+        display: flex;
+    }
+}
+
+/* --- FIX VIDEO NOSOTROS CHILLAN --- */
+.hero-nosotros {
+  position: relative;
+  width: 100%;
+  height: 65vh;
+  overflow: hidden;
+}
+
+.hero-nosotros img,
+.hero-nosotros video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.hero-nosotros .contenido-hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.contenedor-auth{ display:flex; justify-content:center; padding:40px var(--espacio-md); }
+.auth-card{ background:white; border:1px solid var(--color-primario); border-radius:10px; padding:var(--espacio-md); max-width:450px; width:100%; }
+.auth-header{ text-align:center; margin-bottom:var(--espacio-md); }
+.auth-footer{ text-align:center; margin-top:var(--espacio-md); }
+.form-group{ display:flex; flex-direction:column; gap:6px; margin-bottom:var(--espacio-md); }
+.form-group input, .form-group select, .form-group textarea{ padding:10px; border:1px solid #ccc; border-radius:6px; }
+.btn-block{ width:100%; text-align:center; border:none; cursor:pointer; }
+.mensaje-error{ color:#c0392b; font-size:0.85rem; min-height:1em; }
+.mensaje-alerta{ margin-top:var(--espacio-md); padding:10px; border-radius:6px; text-align:center; display:none; }
+.mensaje-alerta:not(:empty){ display:block; }
+.mensaje-alerta.exito{ background:#e3f7e8; color:#1e7d32; }
+.mensaje-alerta.error{ background:#fdecea; color:#c0392b; }
+.input-valido{ border-color:#1e7d32 !important; }
+.input-invalido{ border-color:#c0392b !important; }
+.carrito-link{ color:var(--color-texto); text-decoration:none; border:1px solid var(--color-texto); border-radius:6px; padding:8px 16px; display:inline-block; }
+.logo-nombre{ color:var(--color-primario); font-size:1.2rem; }
+
+/* Página activa en el menú principal (permanente, no solo al pasar el mouse) */
+.menu-principal a.activo {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* EP3: cuando el personal inicia sesión el menú tiene 2 enlaces más (Pedidos, Historial);
+   si no caben en una línea, bajan a la siguiente en vez de cortarse en el borde de la pantalla */
+nav {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-principal {
+    flex-wrap: wrap;
+}
